@@ -1,0 +1,9 @@
+﻿@model GiftofTheGiversApp.Models.Incident
+
+<h2>Report Incident</h2>
+<form asp-action="Create">
+    <label>Type</label><input asp-for="Type" /><br />
+    <label>Location</label><input asp-for="Location" /><br />
+    <label>Description</label><textarea asp-for="Description"></textarea><br />
+    <button type="submit">Submit</button>
+</form>

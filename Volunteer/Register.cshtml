@@ -1,0 +1,30 @@
+﻿@model GiftofTheGiversApp.Models.Volunteer
+@{
+    ViewData["Title"] = "Register as Volunteer";
+}
+
+<div class="container mt-5">
+    <h2 class="mb-4">Register as Volunteer</h2>
+
+    <form asp-action="Register" method="post" class="card p-4 shadow-sm">
+        <div class="mb-3">
+            <label class="form-label">Task</label>
+            <input asp-for="Task" class="form-control" />
+        </div>
+
+        <div class="mb-3">
+            <label class="form-label">Schedule</label>
+            <input asp-for="Schedule" class="form-control" />
+        </div>
+
+        <div class="mb-3">
+            <label class="form-label">Status</label>
+            <select asp-for="Status" class="form-select">
+                <option value="Available">Available</option>
+                <option value="Busy">Busy</option>
+            </select>
+        </div>
+
+        <button type="submit" class="btn btn-success">Submit</button>
+    </form>
+</div>

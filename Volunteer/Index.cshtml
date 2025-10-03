@@ -1,0 +1,30 @@
+﻿@model IEnumerable<GiftofTheGiversApp.Models.Volunteer>
+@{
+    ViewData["Title"] = "Volunteers";
+}
+
+<div class="container mt-5">
+    <h2 class="mb-4">Volunteers</h2>
+    <a class="btn btn-success mb-4" asp-action="Register">Register New Volunteer</a>
+
+    <div class="row">
+        @foreach (var v in Model)
+        {
+            <div class="col-md-4 mb-4">
+                <div class="card shadow-sm h-100 border-success">
+                    <div class="card-body">
+                        <h5 class="card-title text-success">Volunteer</h5>
+                        <p><strong>Task:</strong> @v.Task</p>
+                        <p><strong>Schedule:</strong> @v.Schedule</p>
+                        <p><strong>Status:</strong> <span class="badge bg-info text-dark">@v.Status</span></p>
+                    </div>
+                    <div class="card-footer bg-light">
+                        <a asp-action="Details" asp-route-id="@v.VolunteerId" class="btn btn-outline-success btn-sm">Details</a>
+                        <a asp-action="Edit" asp-route-id="@v.VolunteerId" class="btn btn-outline-primary btn-sm">Edit</a>
+                        <a asp-action="Delete" asp-route-id="@v.VolunteerId" class="btn btn-outline-danger btn-sm">Delete</a>
+                    </div>
+                </div>
+            </div>
+        }
+    </div>
+</div>

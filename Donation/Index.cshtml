@@ -1,0 +1,22 @@
+﻿@model IEnumerable<GiftofTheGiversApp.Models.Donation>
+
+<div class="container mt-5">
+    <h2 class="mb-4">Donations</h2>
+    <a class="btn btn-success mb-4" asp-action="Create">Make a Donation</a>
+
+    <div class="row">
+        @foreach (var d in Model)
+        {
+            <div class="col-md-4 mb-4">
+                <div class="card shadow-sm h-100">
+                    <div class="card-body">
+                        <h5 class="card-title text-success">Donation ID: @d.DonationId</h5>
+                        <p><strong>Amount:</strong> $@d.Amount</p>
+                        <p><strong>Type:</strong> @d.DonationType</p>
+                        <p><strong>Date:</strong> @d.Date.ToShortDateString()</p>
+                    </div>
+                </div>
+            </div>
+        }
+    </div>
+</div>
